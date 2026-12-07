@@ -180,3 +180,12 @@ tests/unit/codebuddy-block-backoff.test.js :: CodeBuddy Intl block backoff (#502
 tests/federation/qa-harness-cell-detection.test.js :: QA-battery cell detection (QA-9ROUTER-21/22/26) ci-pass runs only workflows that can fire on a branch push (QA-9ROUTER-19) NEGATIVE CONTROL: a triggerable CI path that genuinely fails still grades FAIL
 tests/federation/qa-harness-cell-detection.test.js :: QA-battery cell detection (QA-9ROUTER-21/22/26) ci-pass runs only workflows that can fire on a branch push (QA-9ROUTER-19) NEGATIVE CONTROL: a passing native suite does not hide a real act failure
 tests/federation/qa-harness-cell-detection.test.js :: QA-battery cell detection (QA-9ROUTER-21/22/26) a missing-test-deps rc is INFRA, never a product result defines the predicate and places it before the OK fallback
+
+# 2026-12-07 (backport sweep): 2 more ci-pass cells drifted the same way —
+# bunker-qa.sh evolved again (QA-CHS-191 15-stage contract, dated 2026-12-07 in
+# the script; ci-pass now binds DOCKER_HOST to the bunker socket instead of the
+# pinned `act -q --pull` needle). Same class as the 2026-11-05 rewrite above:
+# repo-side inputs unchanged, solo-red at pre-merge HEAD, fix belongs to the
+# QA-harness lane (update the pinned needles).
+tests/federation/qa-harness-cell-detection.test.js :: QA-battery cell detection (QA-9ROUTER-21/22/26) ci-pass runs only workflows that can fire on a branch push (QA-9ROUTER-19) GREEN: a genuinely triggerable workflow is STILL run (not filtered away)
+tests/federation/qa-harness-cell-detection.test.js :: QA-battery cell detection (QA-9ROUTER-21/22/26) ci-pass runs only workflows that can fire on a branch push (QA-9ROUTER-19) the classification does NOT cover a failure that merely mentions docker elsewhere

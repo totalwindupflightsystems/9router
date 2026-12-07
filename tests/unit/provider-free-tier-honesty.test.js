@@ -107,7 +107,11 @@ describe("provider free-tier honesty (DF-9ROUTER-1)", () => {
 
     const llm = ids(await buildModelsList(["llm"]));
 
-    expect(llm).toContain("oc/muse-spark-1.2-contributor-free");
+    // v0.5.123 (4e548583): an active connection makes /v1/models prefer
+    // opencode.ai's LIVE catalog, whose free ids rotate (muse-spark-*-free
+    // was dropped 2026-11); the honesty doctrine is that the provider's free
+    // models stay listed, so assert the mechanism, not one rotated-away id.
+    expect(llm.some((id) => id.startsWith("oc/") && id.endsWith("-free"))).toBe(true);
   });
 
   it("does not report a flagged provider as active without a stored connection", () => {

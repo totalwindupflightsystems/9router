@@ -184,7 +184,11 @@ describe("fresh-install model catalog (DF-9ROUTER-2)", () => {
     // Upstream #3115 (v0.5.104): no-auth free providers get a virtual
     // "noauth" connection, so their models stay listed even once a real
     // provider is connected — only credential-required providers stay hidden.
-    expect(list).toContain("oc/muse-spark-1.2-contributor-free");
+    // v0.5.123 (4e548583): with a virtual connection the free list comes from
+    // opencode.ai's LIVE catalog, whose free ids rotate (muse-spark-*-free
+    // was dropped 2026-11); assert the noauth doctrine mechanism (oc free
+    // models still listed) instead of one rotated-away static id.
+    expect(list.some((id) => id.startsWith("oc/") && id.endsWith("-free"))).toBe(true);
   });
 
   it("GET /v1/models hides credential-required and vendor-client-only static models on a fresh install", async () => {
